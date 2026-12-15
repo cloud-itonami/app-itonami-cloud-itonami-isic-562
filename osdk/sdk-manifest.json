@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-562-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic562",
+  "ontologySha256": "ae0ba1491c6d6a835a365f19b9647c18c7a6438b1f7ca9d9bd2c9dd9f4b3a03a",
+  "ontologyMetadataSha256": "095a2a2a01df70a328c44955febfbd760fcb02c335fd75ab68087d1a03f0e1c7",
+  "sdkTreeSha256": "681f655991d9426fe101034165a2508bd1d33aaebaff8d0317c9116c741eb180",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "a1a64b03deecc16e1606a55365018bdc757f67e967434d7548e3effe4d9eb7bb"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "ca26b3b8acc19bb9ef6d3f80373b79749f858ee377882ed59117e9c4b0dece2e"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "8207a8d248b8707e831b9ed79ec17b7799c04c121a60eabf7a0b2b984d3a4817"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditLedgerEntry.ts",
+      "sha256": "fd23e48a4362ae584f8509edb271f87d7838a42f2eeec52765c5cc94787a2928"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernanceDecision.ts",
+      "sha256": "79640571056946ac415c2b84365d601fe58073c59b5b8873f3e6057718e2dd72"
+    },
+    {
+      "path": "sdk/ontology/actions/createCateringBooking.ts",
+      "sha256": "8cf717ade637033dd3061c30e878ac80772893cf4337ad3b59581b442c580c01"
+    },
+    {
+      "path": "sdk/ontology/actions/recordDeliveryStatus.ts",
+      "sha256": "2de07549bf132f211be9cacf0b13f80fc7d29f93eec357dcfecfd5bcffa8dfcf"
+    },
+    {
+      "path": "sdk/ontology/actions/transitionOperationPhase.ts",
+      "sha256": "f51f239a2e9eaea8e23be1c7f7eba12b39bffcb285ffadb775abed924437f102"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "0067adf52ca1e143e34ad45d800c2706c747876b53d60878845bfdd8d3b073dd"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "dfdce880b0ee0ef57e06812354927c89749f7ee782727e4659901af09ddb7e0a"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "29f95c515fcb25618660b8944153582927f57a579b9e17b0aa0d94d962bb2f14"
+    },
+    {
+      "path": "sdk/ontology/objects/CateringBooking.ts",
+      "sha256": "8e9f0c4c5275dcc7f70c1699ee24390b0fbbbb88641bff1ccb1f7021f2d80942"
+    },
+    {
+      "path": "sdk/ontology/objects/DeliveryRecord.ts",
+      "sha256": "f4f460e623cffc93cd1e4a0e733871d8c7c5ddc3b6dba8050ca3403d36af07ec"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceDecision.ts",
+      "sha256": "89209d59cc07eb3f98842e35e001b35acb3949a0f55d45f6b7e40b16b7ece0e5"
+    },
+    {
+      "path": "sdk/ontology/objects/OperationPhase.ts",
+      "sha256": "ba2ae1d9859302c292638bdd41a5ef1a9a966ac8dc9ca5e7568f66b9e1172e32"
+    },
+    {
+      "path": "sdk/ontology/objects/StaffAssignment.ts",
+      "sha256": "985c387d01933cad416b488899c2daa9d87599b7c170c9b2562e9ba3183e7246"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
