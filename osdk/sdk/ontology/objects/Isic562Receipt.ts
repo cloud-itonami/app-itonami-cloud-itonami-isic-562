@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DeliveryRecord } from './DeliveryRecord.js';
-import type { StaffAssignment } from './StaffAssignment.js';
-import type { GovernanceDecision } from './GovernanceDecision.js';
-import type { OperationPhase } from './OperationPhase.js';
+import type { Isic562SchemeEntry } from './Isic562SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,36 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CateringBooking {
+export namespace Isic562Receipt {
   export type PropertyKeys =
-    | 'bookingId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'eventDate'
-    | 'eventName'
     | 'executionMode'
     | 'governanceStatus'
-    | 'guestCount'
-    | 'isApproved'
-    | 'status'
-    | 'totalCost'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly deliveries: DeliveryRecord.ObjectSet;
-    readonly governanceDecisions: GovernanceDecision.ObjectSet;
-    readonly phases: OperationPhase.ObjectSet;
-    readonly staffAssignments: StaffAssignment.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic562SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BookingId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bookingId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,18 +58,6 @@ export namespace CateringBooking {
     /**
      *   property status: active
      *
-     *   display name: 'EventDate'
-     */
-    readonly eventDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EventName'
-     */
-    readonly eventName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -87,27 +70,39 @@ export namespace CateringBooking {
     /**
      *   property status: active
      *
-     *   display name: 'GuestCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly guestCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'ReceiptId'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalCost'
+     *   display name: 'RootCid'
      */
-    readonly totalCost: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -120,38 +115,44 @@ export namespace CateringBooking {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CateringBooking, CateringBooking.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic562Receipt, Isic562Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CateringBooking.Props = keyof CateringBooking.Props,
-  > = $Osdk.Instance<CateringBooking, OPTIONS, K>;
+    K extends keyof Isic562Receipt.Props = keyof Isic562Receipt.Props,
+  > = $Osdk.Instance<Isic562Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CateringBooking.Props = keyof CateringBooking.Props,
+    K extends keyof Isic562Receipt.Props = keyof Isic562Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CateringBooking extends $ObjectTypeDefinition {
+export interface Isic562Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CateringBooking';
-  primaryKeyApiName: 'bookingId';
+  apiName: 'Isic562Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CateringBooking.ObjectSet;
-    props: CateringBooking.Props;
-    linksType: CateringBooking.Links;
-    strictProps: CateringBooking.StrictProps;
-    requiredProps: 'bookingId';
-    apiName: 'CateringBooking';
-    description: 'An event catering booking record that tracks the full lifecycle from intake through scheduling, delivery, and closure.';
-    displayName: 'Catering Booking';
+    objectSet: Isic562Receipt.ObjectSet;
+    props: Isic562Receipt.Props;
+    linksType: Isic562Receipt.Links;
+    strictProps: Isic562Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic562Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-562.';
+    displayName: 'ISIC-562 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -159,27 +160,24 @@ export interface CateringBooking extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      deliveries: $ObjectMetadata.Link<DeliveryRecord, true>;
-      governanceDecisions: $ObjectMetadata.Link<GovernanceDecision, true>;
-      phases: $ObjectMetadata.Link<OperationPhase, true>;
-      staffAssignments: $ObjectMetadata.Link<StaffAssignment, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic562SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'bookingId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BookingId'
+       *   display name: 'CanonicalTargetId'
        */
-      bookingId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,18 +193,6 @@ export interface CateringBooking extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EventDate'
-       */
-      eventDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EventName'
-       */
-      eventName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -219,27 +205,39 @@ export interface CateringBooking extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GuestCount'
+       *   display name: 'OntologyVerificationState'
        */
-      guestCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'ReceiptId'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RepositoryAnchorId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalCost'
+       *   display name: 'RootCid'
        */
-      totalCost: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -252,22 +250,28 @@ export interface CateringBooking extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CateringBooking';
+    rid: 'ri.Isic562Receipt';
     status: 'ACTIVE';
-    titleProperty: 'bookingId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CateringBooking = {
+export const Isic562Receipt = {
   type: 'object',
-  apiName: 'CateringBooking',
+  apiName: 'Isic562Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'bookingId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CateringBooking',
+    rid: 'ri.Isic562Receipt',
   },
-} satisfies CateringBooking & { internalDoNotUseMetadata: { rid: string } } as CateringBooking;
+} satisfies Isic562Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic562Receipt;

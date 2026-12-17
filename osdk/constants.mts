@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-562" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-562-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.cateringopscoordination" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic562" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic562" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Event Catering Operations Coordination" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC-562 event catering back-office coordination covering booking lifecycle, delivery tracking, staff scheduling, and governance decisions with append-only audit ledger." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/catering-ops-coordination-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-562 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-562: cloud-itonami-isic-562: Event Catering Operations Coordination Actor" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic562ToRepositoryAnchor",
+    "fromObject": "Isic562SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic562ToCanonicalParent",
+    "fromObject": "Isic562SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-562-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "CateringBooking": "bookingId",
-  "DeliveryRecord": "deliveryId",
-  "StaffAssignment": "assignmentId",
-  "GovernanceDecision": "decisionId",
-  "AuditLedgerEntry": "ledgerEntryId",
-  "OperationPhase": "phaseId"
+  "Isic562SchemeEntry": "schemeEntryId",
+  "Isic562ConceptNode": "conceptNodeId",
+  "Isic562CrosswalkEdge": "crosswalkEdgeId",
+  "Isic562Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "create-catering-booking": {
-    "objectType": "CateringBooking",
-    "primaryKey": "bookingId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic562SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "approve-governance-decision": {
-    "objectType": "GovernanceDecision",
-    "primaryKey": "decisionId"
+  "register-concept-node": {
+    "objectType": "Isic562ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "record-delivery-status": {
-    "objectType": "DeliveryRecord",
-    "primaryKey": "deliveryId"
-  },
-  "append-audit-ledger-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "ledgerEntryId"
-  },
-  "transition-operation-phase": {
-    "objectType": "OperationPhase",
-    "primaryKey": "phaseId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic562CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
