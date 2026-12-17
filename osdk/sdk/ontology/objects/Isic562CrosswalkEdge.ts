@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CateringBooking } from './CateringBooking.js';
+import type { Isic562ConceptNode } from './Isic562ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,45 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace StaffAssignment {
+export namespace Isic562CrosswalkEdge {
   export type PropertyKeys =
-    | 'assignmentId'
-    | 'bookingId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'role'
-    | 'shiftEnd'
-    | 'shiftStart'
-    | 'staffName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentBooking: $SingleLinkAccessor<CateringBooking>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic562ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignmentId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assignmentId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BookingId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly bookingId: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,33 +82,33 @@ export namespace StaffAssignment {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Role'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly role: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftEnd'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shiftEnd: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftStart'
+     *   display name: 'TargetConceptCode'
      */
-    readonly shiftStart: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StaffName'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly staffName: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace StaffAssignment {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<StaffAssignment, StaffAssignment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic562CrosswalkEdge, Isic562CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StaffAssignment.Props = keyof StaffAssignment.Props,
-  > = $Osdk.Instance<StaffAssignment, OPTIONS, K>;
+    K extends keyof Isic562CrosswalkEdge.Props = keyof Isic562CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic562CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StaffAssignment.Props = keyof StaffAssignment.Props,
+    K extends keyof Isic562CrosswalkEdge.Props = keyof Isic562CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface StaffAssignment extends $ObjectTypeDefinition {
+export interface Isic562CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'StaffAssignment';
-  primaryKeyApiName: 'assignmentId';
+  apiName: 'Isic562CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: StaffAssignment.ObjectSet;
-    props: StaffAssignment.Props;
-    linksType: StaffAssignment.Links;
-    strictProps: StaffAssignment.StrictProps;
-    requiredProps: 'assignmentId';
-    apiName: 'StaffAssignment';
-    description: 'A staff shift or role assignment linked to a catering booking for on-site service.';
-    displayName: 'Staff Assignment';
+    objectSet: Isic562CrosswalkEdge.ObjectSet;
+    props: Isic562CrosswalkEdge.Props;
+    linksType: Isic562CrosswalkEdge.Links;
+    strictProps: Isic562CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic562CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-562 concepts to external registries.';
+    displayName: 'ISIC-562 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,36 +160,42 @@ export interface StaffAssignment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentBooking: $ObjectMetadata.Link<CateringBooking, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic562ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'assignmentId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignmentId'
+       *   display name: 'CanonicalTargetId'
        */
-      assignmentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BookingId'
+       *   display name: 'ConceptNodeId'
        */
-      bookingId: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +217,33 @@ export interface StaffAssignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Role'
+       *   display name: 'OntologyVerificationState'
        */
-      role: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftEnd'
+       *   display name: 'RepositoryAnchorId'
        */
-      shiftEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftStart'
+       *   display name: 'TargetConceptCode'
        */
-      shiftStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StaffName'
+       *   display name: 'TargetSchemeCode'
        */
-      staffName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface StaffAssignment extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.StaffAssignment';
+    rid: 'ri.Isic562CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'assignmentId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const StaffAssignment = {
+export const Isic562CrosswalkEdge = {
   type: 'object',
-  apiName: 'StaffAssignment',
+  apiName: 'Isic562CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'assignmentId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.StaffAssignment',
+    rid: 'ri.Isic562CrosswalkEdge',
   },
-} satisfies StaffAssignment & { internalDoNotUseMetadata: { rid: string } } as StaffAssignment;
+} satisfies Isic562CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic562CrosswalkEdge;
